@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Camera Front Demo</title>
+    <style>
+        video {
+            width: 100%;
+            height: auto;
+
+        }
+
+        #video1 {
+            width: 100%;
+            height: auto;
+            transform: scaleX(-1);
+            /* Lật lại cho giống góc nhìn từ ngoài */
+        }
+        .box-1{
+            display: flex;
+            gap: 1px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Xem bằng camera trước (góc nhìn từ bên ngoài)</h2>
+    <div class="box-1">
+        <video id="video" autoplay playsinline></video>
+        <video id="video1" autoplay playsinline></video>
+    </div>
+
+    <script>
+        async function startCamera() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: "user" } // camera trước
+                });
+                document.getElementById("video").srcObject = stream;
+                document.getElementById("video1").srcObject = stream;
+            } catch (err) {
+                console.error("Không mở được camera:", err);
+            }
+        }
+        startCamera();
+    </script>
+</body>
+
+</html>
